@@ -1,6 +1,6 @@
 import { FaBug, FaHeart, FaLightbulb } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+
 
 export default function AvatarZone({ step, total, lives = 3, maxLives = 3 }) {
   const livesPercentage = (lives / maxLives) * 100;

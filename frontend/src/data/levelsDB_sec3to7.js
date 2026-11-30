@@ -1,0 +1,233 @@
+  // ╔══════════════════════════════════════════════════════════╗
+  // ║  SEC 3 · STAGE 1 — Condicionales: lógica visual         ║
+  // ╚══════════════════════════════════════════════════════════╝
+
+  sec3_stg1_lvl1: {
+    id: "sec3_stg1_lvl1", sectionId: "sec3", stageId: "sec3-stage1",
+    order: 1, nextLevelId: "sec3_stg1_lvl2",
+    title: "¿Salgo o no salgo?", objective: "Ordena la lógica para decidir si llevar paraguas",
+    difficulty: "fácil", gameType: "parsons", points: 120, maxLives: 3,
+    successMessage: "¡Exacto! Siempre revisa el clima antes de salir.",
+    info: {
+      topic: "Condicionales",
+      concepts: ["Condición", "Rama verdadera", "Rama falsa"],
+      introduction: "Una condicional evalúa si algo es verdadero o falso y ejecuta acciones distintas según el resultado.",
+      tip: "Primero verifica la condición (¿llueve?), luego actúa según si es verdad o no.",
+    },
+    blocks: [
+      { id: "b1", type: "check", label: "Verificar si está lloviendo", sub: "Condición principal", text: "Revisando el clima...", bubble: "¿Llueve?" },
+      { id: "b2", type: "condition", label: "Si está lloviendo", sub: "Rama verdadera", text: "Condición: llueve = verdadero", bubble: "Sí llueve" },
+      { id: "b3", type: "action", label: "Tomar el paraguas", sub: "Acción si llueve", text: "Paraguas en mano", bubble: "¡Paraguas!" },
+      { id: "b4", type: "condition", label: "Si no está lloviendo", sub: "Rama falsa", text: "Condición: llueve = falso", bubble: "No llueve" },
+      { id: "b5", type: "action", label: "Dejar el paraguas en casa", sub: "Acción si no llueve", text: "Paraguas guardado", bubble: "Sin paraguas" },
+      { id: "b6", type: "result", label: "Salir de casa", sub: "Resultado final", text: "Saliste con la decisión correcta", bubble: "¡A salir!" },
+      { id: "d1", type: "action", label: "Tomar gafas de sol si llueve", sub: "Decisión incorrecta", text: "Gafas bajo la lluvia", bubble: "¿Seguro?", distractor: true, distractorReason: "Tomar gafas de sol cuando llueve contradice la condición verificada." },
+    ],
+    solution: ["b1", "b2", "b3", "b4", "b5", "b6"],
+  },
+
+  sec3_stg1_lvl2: {
+    id: "sec3_stg1_lvl2", sectionId: "sec3", stageId: "sec3-stage1",
+    order: 2, nextLevelId: "sec3_stg1_lvl3",
+    title: "El semáforo", objective: "Decide qué hacer según el color del semáforo",
+    difficulty: "fácil", gameType: "parsons", points: 120, maxLives: 3,
+    successMessage: "¡Perfecto! Respetar las señales es parte de la lógica de tránsito.",
+    info: {
+      topic: "Condicionales múltiples",
+      concepts: ["if", "elif", "else", "Múltiples ramas"],
+      introduction: "Cuando hay más de dos posibles resultados usamos condiciones adicionales (elif) para cubrirlos todos.",
+      tip: "Evalúa el color del semáforo en orden: rojo → amarillo → verde.",
+    },
+    blocks: [
+      { id: "b1", type: "check", label: "Ver el color del semáforo", sub: "Leer la señal", text: "Observando semáforo...", bubble: "¿Qué color?" },
+      { id: "b2", type: "condition", label: "Si el semáforo está en rojo", sub: "Primera condición", text: "Condición: color = rojo", bubble: "Rojo" },
+      { id: "b3", type: "action", label: "Detenerse completamente", sub: "Acción: rojo", text: "Detenido", bubble: "¡Alto!" },
+      { id: "b4", type: "condition", label: "Si el semáforo está en amarillo", sub: "Segunda condición", text: "Condición: color = amarillo", bubble: "Amarillo" },
+      { id: "b5", type: "action", label: "Reducir velocidad y prepararse", sub: "Acción: amarillo", text: "Desacelerando", bubble: "Con cuidado" },
+      { id: "b6", type: "condition", label: "Si el semáforo está en verde", sub: "Tercera condición", text: "Condición: color = verde", bubble: "Verde" },
+      { id: "b7", type: "result", label: "Avanzar con precaución", sub: "Acción: verde", text: "Avanzando", bubble: "¡Avanza!" },
+      { id: "d1", type: "action", label: "Acelerar en rojo", sub: "Decisión peligrosa", text: "¡Peligro!", bubble: "Error grave", distractor: true, distractorReason: "Acelerar en rojo viola la condición de seguridad." },
+    ],
+    solution: ["b1", "b2", "b3", "b4", "b5", "b6", "b7"],
+  },
+
+  sec3_stg1_lvl3: {
+    id: "sec3_stg1_lvl3", sectionId: "sec3", stageId: "sec3-stage1",
+    order: 3, nextLevelId: "sec3_stg2_lvl1",
+    title: "¿Qué ropa me pongo?", objective: "Decide qué ropa usar según la temperatura",
+    difficulty: "medio", gameType: "parsons", points: 180, maxLives: 3,
+    successMessage: "¡Genial! Usaste la lógica condicional para vestirte bien.",
+    info: {
+      topic: "Condicionales encadenadas",
+      concepts: ["Condición", "Umbral", "Ramas múltiples"],
+      introduction: "Las condiciones pueden comparar valores numéricos. Cuando la temperatura supera o baja de un umbral, tomamos decisiones diferentes.",
+      tip: "Evalúa primero si hace frío (< 15°C), luego si hace calor (> 28°C), y por último el caso intermedio.",
+    },
+    blocks: [
+      { id: "b1", type: "check", label: "Consultar la temperatura del día", sub: "Leer dato del entorno", text: "Temperatura consultada", bubble: "¿Cuántos °C?" },
+      { id: "b2", type: "condition", label: "Si la temperatura es menor a 15°C", sub: "Hace frío", text: "Condición: temp < 15", bubble: "¡Frío!" },
+      { id: "b3", type: "action", label: "Ponerse abrigo y bufanda", sub: "Ropa de frío", text: "Abrigo y bufanda puestos", bubble: "Abrigadito" },
+      { id: "b4", type: "condition", label: "Si la temperatura es mayor a 28°C", sub: "Hace calor", text: "Condición: temp > 28", bubble: "¡Calor!" },
+      { id: "b5", type: "action", label: "Ponerse camiseta y pantalón corto", sub: "Ropa de calor", text: "Ropa ligera puesta", bubble: "Fresquito" },
+      { id: "b6", type: "condition", label: "Si no, temperatura moderada", sub: "Rango medio", text: "Condición: else", bubble: "Normal" },
+      { id: "b7", type: "result", label: "Ponerse ropa casual", sub: "Ropa de temperatura media", text: "Ropa casual puesta", bubble: "¡Perfecto!" },
+      { id: "d1", type: "action", label: "Ponerse traje de baño si hace frío", sub: "Decisión incorrecta", text: "¡Qué frío!", bubble: "¿Traje de baño?", distractor: true, distractorReason: "El traje de baño corresponde a temperatura alta, no baja." },
+      { id: "d2", type: "action", label: "Ponerse abrigo si hace mucho calor", sub: "Contradicción", text: "Sudando", bubble: "Error lógico", distractor: true, distractorReason: "El abrigo está pensado para temperaturas bajas, no altas." },
+    ],
+    solution: ["b1", "b2", "b3", "b4", "b5", "b6", "b7"],
+  },
+  // ╔══════════════════════════════════════════════════════════╗
+  // ║  SEC 3 · STAGE 2 — Bloques if-else en Python             ║
+  // ╚══════════════════════════════════════════════════════════╝
+
+  sec3_stg2_lvl1: {
+    id: "sec3_stg2_lvl1", sectionId: "sec3", stageId: "sec3-stage2",
+    order: 1, nextLevelId: "sec3_stg2_lvl2",
+    title: "¿Tienes fiebre?", objective: "Ordena el código Python para detectar fiebre",
+    difficulty: "fácil", gameType: "parsons", points: 120, maxLives: 3,
+    successMessage: "¡Excelente! Tu if-else Python está perfecto.",
+    info: {
+      topic: "if-else en Python",
+      concepts: ["if", "else", "print()", "Comparación numérica"],
+      introduction: "En Python, `if condicion:` ejecuta un bloque si la condición es verdadera; `else:` ejecuta otro bloque si es falsa.",
+      tip: "La variable va primero, luego el `if`, su cuerpo, el `else` y su cuerpo. Recuerda la indentación.",
+    },
+    blocks: [
+      { id: "b1", type: "var", label: "temperatura = 38", sub: "Declarar variable", text: "temperatura = 38", bubble: "Variable lista" },
+      { id: "b2", type: "condition", label: "if temperatura > 37.5:", sub: "Condición de fiebre", text: "if temperatura > 37.5:", bubble: "¿Fiebre?" },
+      { id: "b3", type: "print", label: "    print(\"Tienes fiebre\")", sub: "Rama verdadera", text: "Tienes fiebre", bubble: "¡Fiebre!" },
+      { id: "b4", type: "condition", label: "else:", sub: "Rama falsa", text: "else:", bubble: "Si no..." },
+      { id: "b5", type: "print", label: "    print(\"Estás bien\")", sub: "Resultado normal", text: "Estás bien", bubble: "¡Bien!" },
+      { id: "d1", type: "print", label: "    print(\"Temperatura alta\")", sub: "Distractor", text: "Temperatura alta", bubble: "Hmm...", distractor: true, distractorReason: "El mensaje correcto es 'Tienes fiebre', no una descripción genérica." },
+      { id: "d2", type: "condition", label: "if temperatura < 37.5:", sub: "Condición invertida", text: "if temperatura < 37.5:", bubble: "Al revés", distractor: true, distractorReason: "La fiebre ocurre cuando la temperatura supera 37.5°C, no cuando es menor." },
+    ],
+    solution: ["b1", "b2", "b3", "b4", "b5"],
+  },
+
+  sec3_stg2_lvl2: {
+    id: "sec3_stg2_lvl2", sectionId: "sec3", stageId: "sec3-stage2",
+    order: 2, nextLevelId: "sec3_stg2_lvl3",
+    title: "¿Apruebo el examen?", objective: "Escribe el if-else para saber si un estudiante aprueba",
+    difficulty: "medio", gameType: "parsons", points: 180, maxLives: 3,
+    successMessage: "¡Muy bien! El condicional de aprobación funciona perfectamente.",
+    info: {
+      topic: "Comparación y ramas",
+      concepts: ["if", "else", "Umbral", "Variables numéricas"],
+      introduction: "Comparamos la nota del estudiante con el umbral de aprobación (60) para decidir el mensaje correcto.",
+      tip: "Recuerda: `>=` significa mayor o igual. Con nota = 75, la condición `nota >= 60` es verdadera.",
+    },
+    blocks: [
+      { id: "b1", type: "var", label: "nota = 75", sub: "Nota del estudiante", text: "nota = 75", bubble: "Nota lista" },
+      { id: "b2", type: "condition", label: "if nota >= 60:", sub: "Condición de aprobación", text: "if nota >= 60:", bubble: "¿Aprueba?" },
+      { id: "b3", type: "print", label: "    print(\"Aprobaste\")", sub: "Rama verdadera", text: "Aprobaste", bubble: "¡Aprobaste!" },
+      { id: "b4", type: "condition", label: "else:", sub: "Rama falsa", text: "else:", bubble: "Si no..." },
+      { id: "b5", type: "print", label: "    print(\"Reprobaste\")", sub: "Rama falsa", text: "Reprobaste", bubble: "A estudiar" },
+      { id: "d1", type: "condition", label: "if nota > 60:", sub: "Umbral incorrecto", text: "if nota > 60:", bubble: "Distractor", distractor: true, distractorReason: "Con `>` una nota de exactamente 60 no aprobaría, lo correcto es `>=`." },
+      { id: "d2", type: "print", label: "    print(\"Nota registrada\")", sub: "Mensaje genérico", text: "Nota registrada", bubble: "No aplica", distractor: true, distractorReason: "El programa debe indicar si aprobó o reprobaste, no solo registrar." },
+    ],
+    solution: ["b1", "b2", "b3", "b4", "b5"],
+  },
+
+  sec3_stg2_lvl3: {
+    id: "sec3_stg2_lvl3", sectionId: "sec3", stageId: "sec3-stage2",
+    order: 3, nextLevelId: "sec3_stg3_lvl1",
+    title: "¿Es mayor de edad?", objective: "Construye el if-else para verificar mayoría de edad",
+    difficulty: "difícil", gameType: "parsons", points: 240, maxLives: 3,
+    successMessage: "¡Perfecto! Verificación de edad correcta.",
+    info: {
+      topic: "Condicionales con cadenas",
+      concepts: ["if", "else", "Comparación de enteros", "print()"],
+      introduction: "Combinamos una variable de edad con una condición de comparación para determinar el acceso.",
+      tip: "La mayoría de edad legal es 18. Usa `>=` para incluir a quienes tienen exactamente 18 años.",
+    },
+    blocks: [
+      { id: "b1", type: "var", label: "edad = 20", sub: "Edad del usuario", text: "edad = 20", bubble: "Edad: 20" },
+      { id: "b2", type: "condition", label: "if edad >= 18:", sub: "Mayor de edad", text: "if edad >= 18:", bubble: "¿Mayor?" },
+      { id: "b3", type: "print", label: "    print(\"Acceso permitido\")", sub: "Rama verdadera", text: "Acceso permitido", bubble: "¡Pasa!" },
+      { id: "b4", type: "condition", label: "else:", sub: "Rama falsa", text: "else:", bubble: "Si no..." },
+      { id: "b5", type: "print", label: "    print(\"Acceso denegado\")", sub: "Rama falsa", text: "Acceso denegado", bubble: "No puedes" },
+      { id: "d1", type: "condition", label: "if edad > 18:", sub: "Excluye los 18", text: "if edad > 18:", bubble: "Error", distractor: true, distractorReason: "Con `>` alguien de 18 exactos quedaría sin acceso; lo correcto es `>=`." },
+      { id: "d2", type: "var", label: "edad = \"veinte\"", sub: "Tipo incorrecto", text: "edad = 'veinte'", bubble: "Texto, no número", distractor: true, distractorReason: "La edad debe ser un número entero para poder compararse, no una cadena." },
+    ],
+    solution: ["b1", "b2", "b3", "b4", "b5"],
+  },
+  // ╔══════════════════════════════════════════════════════════╗
+  // ║  SEC 3 · STAGE 3 — Parsons: ordenar código if-else       ║
+  // ╚══════════════════════════════════════════════════════════╝
+
+  sec3_stg3_lvl1: {
+    id: "sec3_stg3_lvl1", sectionId: "sec3", stageId: "sec3-stage3",
+    order: 1, nextLevelId: "sec3_stg3_lvl2",
+    title: "Calificación en letras", objective: "Ordena el código que convierte una nota a letra",
+    difficulty: "fácil", gameType: "parsons", points: 150, maxLives: 3,
+    successMessage: "¡Excelente orden! La lógica de calificaciones funciona.",
+    info: {
+      topic: "Encadenamiento if-elif-else",
+      concepts: ["if", "elif", "else", "Orden de condiciones"],
+      introduction: "Cuando hay más de dos rangos posibles usamos `elif` para agregar condiciones adicionales sin anidar.",
+      tip: "Evalúa de mayor a menor para que los rangos no se solapen incorrectamente.",
+    },
+    blocks: [
+      { id: "b1", type: "var", label: "puntos = 85", sub: "Declarar variable", text: "puntos = 85", bubble: "Puntos: 85" },
+      { id: "b2", type: "condition", label: "if puntos >= 90:", sub: "Excelente", text: "if puntos >= 90:", bubble: "¿A?" },
+      { id: "b3", type: "print", label: "    print(\"A - Excelente\")", sub: "Rama A", text: "A - Excelente", bubble: "A" },
+      { id: "b4", type: "condition", label: "elif puntos >= 70:", sub: "Bueno", text: "elif puntos >= 70:", bubble: "¿B?" },
+      { id: "b5", type: "print", label: "    print(\"B - Bueno\")", sub: "Rama B", text: "B - Bueno", bubble: "B" },
+      { id: "b6", type: "condition", label: "else:", sub: "Necesita mejorar", text: "else:", bubble: "Resto" },
+      { id: "b7", type: "print", label: "    print(\"C - Necesita mejorar\")", sub: "Rama C", text: "C - Necesita mejorar", bubble: "C" },
+      { id: "d1", type: "condition", label: "elif puntos >= 90:", sub: "Debe ser if primero", text: "elif puntos >= 90:", bubble: "Orden incorrecto", distractor: true, distractorReason: "La primera condición debe ser `if`, no `elif`." },
+    ],
+    solution: ["b1", "b2", "b3", "b4", "b5", "b6", "b7"],
+  },
+
+  sec3_stg3_lvl2: {
+    id: "sec3_stg3_lvl2", sectionId: "sec3", stageId: "sec3-stage3",
+    order: 2, nextLevelId: "sec3_stg3_lvl3",
+    title: "Precio con descuento", objective: "Ordena el código para aplicar descuento según el monto",
+    difficulty: "medio", gameType: "parsons", points: 200, maxLives: 3,
+    successMessage: "¡Correcto! El sistema de descuentos funciona bien.",
+    info: {
+      topic: "Condicionales con cálculo",
+      concepts: ["if-elif-else", "Operaciones aritméticas", "Variables"],
+      introduction: "Podemos combinar condiciones con cálculos: si el monto supera cierto valor, aplicamos un porcentaje de descuento diferente.",
+      tip: "Declara el precio, evalúa el rango con if/elif/else y calcula el descuento correspondiente.",
+    },
+    blocks: [
+      { id: "b1", type: "var", label: "precio = 150", sub: "Precio original", text: "precio = 150", bubble: "Precio: 150" },
+      { id: "b2", type: "condition", label: "if precio >= 100:", sub: "Descuento del 20%", text: "if precio >= 100:", bubble: "¿Grande?", },
+      { id: "b3", type: "var", label: "    descuento = precio * 0.20", sub: "20% de descuento", text: "descuento = 30.0", bubble: "20%" },
+      { id: "b4", type: "condition", label: "elif precio >= 50:", sub: "Descuento del 10%", text: "elif precio >= 50:", bubble: "¿Medio?" },
+      { id: "b5", type: "var", label: "    descuento = precio * 0.10", sub: "10% de descuento", text: "descuento = 15.0", bubble: "10%" },
+      { id: "b6", type: "condition", label: "else:", sub: "Sin descuento", text: "else:", bubble: "Sin desc." },
+      { id: "b7", type: "var", label: "    descuento = 0", sub: "Sin descuento", text: "descuento = 0", bubble: "0%" },
+      { id: "b8", type: "print", label: "print(precio - descuento)", sub: "Precio final", text: "120.0", bubble: "¡Precio!" },
+      { id: "d1", type: "var", label: "    descuento = precio * 0.50", sub: "Descuento excesivo", text: "descuento = 75.0", bubble: "Demasiado", distractor: true, distractorReason: "El descuento para el rango alto es 20%, no 50%." },
+    ],
+    solution: ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8"],
+  },
+
+  sec3_stg3_lvl3: {
+    id: "sec3_stg3_lvl3", sectionId: "sec3", stageId: "sec3-stage3",
+    order: 3, nextLevelId: "sec3_stg4_lvl1",
+    title: "Clasificar un número", objective: "Ordena el código que clasifica un número como positivo, negativo o cero",
+    difficulty: "difícil", gameType: "parsons", points: 260, maxLives: 3,
+    successMessage: "¡Excelente! Clasificaste el número correctamente.",
+    info: {
+      topic: "Clasificación con condicionales",
+      concepts: ["if", "elif", "else", "Comparación con cero"],
+      introduction: "Todo número entero pertenece exactamente a una de tres categorías: positivo, negativo o cero.",
+      tip: "Evalúa `> 0` primero, `< 0` con elif y el caso `== 0` queda cubierto por else.",
+    },
+    blocks: [
+      { id: "b1", type: "var", label: "numero = -7", sub: "Declarar variable", text: "numero = -7", bubble: "Número: -7" },
+      { id: "b2", type: "condition", label: "if numero > 0:", sub: "Es positivo", text: "if numero > 0:", bubble: "¿Positivo?" },
+      { id: "b3", type: "print", label: "    print(\"Positivo\")", sub: "Rama positiva", text: "Positivo", bubble: "Positivo" },
+      { id: "b4", type: "condition", label: "elif numero < 0:", sub: "Es negativo", text: "elif numero < 0:", bubble: "¿Negativo?" },
+      { id: "b5", type: "print", label: "    print(\"Negativo\")", sub: "Rama negativa", text: "Negativo", bubble: "Negativo" },
+      { id: "b6", type: "condition", label: "else:", sub: "Es cero", text: "else:", bubble: "Es cero" },
+      { id: "b7", type: "print", label: "    print(\"Cero\")", sub: "Rama cero", text: "Cero", bubble: "Cero" },
+      { id: "d1", type: "condition", label: "if numero == 0:", sub: "Cero primero", text: "if numero == 0:", bubble: "Orden raro", distractor: true, distractorReason: "Evaluar cero al inicio no es incorrecto, pero el orden lógico convencional es positivo → negativo → cero." },
+      { id: "d2", type: "print", label: "    print(\"Valor encontrado\")", sub: "Mensaje vago", text: "Valor encontrado", bubble: "Muy vago", distractor: true, distractorReason: "El mensaje no clasifica el número como lo requiere el programa." },
+    ],
+    solution: ["b1", "b2", "b3", "b4", "b5", "b6", "b7"],
+  },
