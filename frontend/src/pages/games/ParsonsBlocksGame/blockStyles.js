@@ -41,6 +41,24 @@ export const TYPE_STYLES = {
     subText: "text-emerald-400",
     step: "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40",
   },
+  condition: {
+    border: "border-l-amber-500",
+    iconBg: "bg-amber-500/20 text-amber-300",
+    subText: "text-amber-400",
+    step: "bg-amber-500/20 text-amber-300 border border-amber-500/40",
+  },
+  loop: {
+    border: "border-l-pink-500",
+    iconBg: "bg-pink-500/20 text-pink-300",
+    subText: "text-pink-400",
+    step: "bg-pink-500/20 text-pink-300 border border-pink-500/40",
+  },
+  func: {
+    border: "border-l-cyan-500",
+    iconBg: "bg-cyan-500/20 text-cyan-300",
+    subText: "text-cyan-400",
+    step: "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40",
+  },
 };
 
 export const DEFAULT_STYLE = {

@@ -20,9 +20,10 @@ const animationMap = {
 export default function ShowAnimations({ status, onClose }) {
   useEffect(() => {
     if (!status) return;
+    const duration = status === "error" ? 1500 : 2200;
     const timer = setTimeout(() => {
       onClose?.();
-    }, 2400);
+    }, duration);
     return () => clearTimeout(timer);
   }, [status, onClose]);
 
@@ -33,12 +34,14 @@ export default function ShowAnimations({ status, onClose }) {
   return (
     <AnimatePresence>
       <M.div
+        onClick={() => onClose?.()}
         className="fixed inset-0 z-50 grid place-items-center bg-slate-950/90 backdrop-blur-sm px-4"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
       >
         <M.div
+          onClick={(e) => e.stopPropagation()}
           initial={{ y: 24, opacity: 0, scale: 0.96 }}
           animate={{ y: 0, opacity: 1, scale: 1 }}
           exit={{ y: 12, opacity: 0, scale: 0.98 }}

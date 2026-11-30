@@ -17,7 +17,7 @@ export default function ConsoleOutput({ consoleLines }) {
 
   return (
 
-    <div className="bg-black border-t border-slate-700 p-2 sm:p-3 text-xs sm:text-sm font-mono h-[100px] sm:h-[120px] md:h-[140px] overflow-y-auto">
+    <div className="bg-black border-t border-slate-700 p-2 sm:p-3 text-xs sm:text-sm font-mono h-[78px] sm:h-[115px] md:h-[140px] overflow-y-auto shrink-0">
 
       <div className="text-slate-400 text-[10px] sm:text-xs mb-1">
         Consola de salida

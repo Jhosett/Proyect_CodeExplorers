@@ -16,7 +16,7 @@ import { FaStar, FaArrowLeft, FaHome } from "react-icons/fa";
 export default function LevelInfoDrawer({ isOpen, onClose, info }) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const sectionId = searchParams.get("sectionId");
+  const sectionId = searchParams.get("sectionId") || info?.sectionId;
   if (!info) return null;
 
   const diffColors = {
@@ -45,7 +45,7 @@ export default function LevelInfoDrawer({ isOpen, onClose, info }) {
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 300 }}
-            className="fixed top-0 left-0 z-50 h-full w-[320px] sm:w-[360px]
+            className="fixed top-0 left-0 z-50 h-full w-[88vw] max-w-[360px]
                        bg-slate-800/95 backdrop-blur-lg border-r border-slate-700/60
                        shadow-2xl shadow-black/40 overflow-y-auto"
           >

@@ -36,6 +36,7 @@ const GameModesPage = () => {
   const [selectedSection, setSelectedSection] = useState(null);
   const [userProgress, setUserProgress] = useState({});
   const [moduleLevels, setModuleLevels] = useState([]);
+  const [loadingLevels, setLoadingLevels] = useState(false);
 
   useEffect(() => {
     if (sectionId) {
@@ -59,15 +60,27 @@ const GameModesPage = () => {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     if (selectedSection) {
+      setLoadingLevels(true);
       import("../services/levelService").then(({ getLevelsBySection }) => {
         getLevelsBySection(selectedSection.id).then(levels => {
-          setModuleLevels(levels);
+          if (!cancelled) {
+            setModuleLevels(levels);
+            setLoadingLevels(false);
+          }
+        }).catch(() => {
+          if (!cancelled) {
+            setModuleLevels([]);
+            setLoadingLevels(false);
+          }
         });
       });
     } else {
       setModuleLevels([]);
+      setLoadingLevels(false);
     }
+    return () => { cancelled = true; };
   }, [selectedSection]);
 
   const mappedSections = sections.map((section, index) => {
@@ -92,15 +105,15 @@ const GameModesPage = () => {
         <DotGridBackground key="grid-page">
 
           {/* ── Back to Home button ── */}
-          <div className="fixed top-6 left-6 z-50">
+          <div className="fixed top-4 left-4 sm:top-6 sm:left-6 z-50">
             <motion.button
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               onClick={() => navigate("/")}
-              className="group flex items-center gap-3 text-gray-300 hover:text-white bg-gray-900/80 hover:bg-gray-800 px-5 py-3 rounded-2xl transition-all duration-300 shadow-xl backdrop-blur-md border border-gray-700 hover:border-purple-500/50"
+              className="group flex items-center gap-2 sm:gap-3 text-gray-300 hover:text-white bg-gray-900/85 hover:bg-gray-800 px-3.5 py-2 sm:px-5 sm:py-3 rounded-xl sm:rounded-2xl transition-all duration-300 shadow-xl backdrop-blur-md border border-gray-700 hover:border-purple-500/50"
             >
-              <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" />
-              <span className="font-semibold text-sm tracking-wide">Inicio</span>
+              <FaArrowLeft className="text-xs sm:text-sm group-hover:-translate-x-1 transition-transform" />
+              <span className="font-semibold text-xs sm:text-sm tracking-wide">Inicio</span>
             </motion.button>
           </div>
 
@@ -137,9 +150,9 @@ const GameModesPage = () => {
                   transition={{ delay: 0.3, duration: 0.5 }}
                   className="max-w-3xl mx-auto mb-14"
                 >
-                  <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/40 rounded-2xl p-5 flex items-center justify-between gap-6">
+                  <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 sm:gap-6">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white shadow-lg">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shrink-0">
                         <BsLayers className="text-lg" />
                       </div>
                       <div>
@@ -147,7 +160,7 @@ const GameModesPage = () => {
                         <p className="text-gray-500 text-xs">Completa cada módulo para avanzar</p>
                       </div>
                     </div>
-                    <div className="flex-1 max-w-[200px]">
+                    <div className="w-full sm:flex-1 sm:max-w-[200px]">
                       <div className="flex justify-between text-xs text-gray-400 mb-1.5">
                         <span>0 / {sections.length}</span>
                         <span>0%</span>
@@ -194,6 +207,7 @@ const GameModesPage = () => {
             selectedSection={selectedSection}
             userProgress={userProgress}
             moduleLevels={moduleLevels}
+            loadingLevels={loadingLevels}
             onBack={() => { setSelectedSection(null); navigate("/game-modes"); }}
           />
         </motion.div>
